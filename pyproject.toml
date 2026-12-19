@@ -5,19 +5,24 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kh-tts"
 version = "0.1.1"
-description = "Khmer text to speech: Khmer text to audio with kh-phonemizer (IPA) and an ONNX voice"
+description = "Khmer text-to-speech (TTS): turn Khmer text into speech, offline, with kh-phonemizer and an ONNX voice"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Sethar TyKun"}]
 requires-python = ">=3.9"
-dependencies = ["kh-phonemizer>=0.2.1", "onnxruntime>=1.16", "numpy"]
-keywords = ["khmer", "tts", "text-to-speech", "speech-synthesis", "khmer-tts", "cambodian", "ipa", "voice"]
+dependencies = ["kh-phonemizer>=0.2.2", "onnxruntime>=1.16", "numpy"]
+keywords = ["khmer", "khmer-tts", "khmer-text-to-speech", "khmer-language", "khmer-voice", "cambodian", "cambodia", "tts", "text-to-speech", "speech-synthesis", "speech", "voice", "offline-tts", "onnx", "piper", "vits", "ipa", "kh-phonemizer"]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Operating System :: OS Independent",
     "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
 [project.scripts]

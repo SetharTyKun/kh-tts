@@ -7,6 +7,10 @@
 
 **Khmer text to speech.** Type Khmer, get audio.
 
+A Khmer (Cambodian) TTS for Python: it turns Khmer text into speech on your own computer, offline,
+with a small voice that runs on the CPU. Use it to read Khmer text aloud, make audio for apps and videos,
+or build Khmer voice tools. Code under the MIT license.
+
 **Try it in your browser, no install needed:** [kh-tts demo on Hugging Face](https://huggingface.co/spaces/sethartykun/kh-tts)
 
 ```
