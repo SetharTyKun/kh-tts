@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kh-tts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Khmer text to speech: Khmer text to audio with kh-phonemizer (IPA) and an ONNX voice"
 readme = "README.md"
 license = "MIT"
@@ -24,7 +24,10 @@ classifiers = [
 kh-tts = "kh_tts.cli:main"
 
 [project.urls]
-Homepage = "https://huggingface.co/sethartykun/kh-tts-bopha"
+Homepage = "https://github.com/SetharTyKun/kh-tts"
+Source = "https://github.com/SetharTyKun/kh-tts"
+Issues = "https://github.com/SetharTyKun/kh-tts/issues"
+Demo = "https://huggingface.co/spaces/sethartykun/kh-tts"
 Voice = "https://huggingface.co/sethartykun/kh-tts-bopha"
 Phonemizer = "https://github.com/SetharTyKun/kh-phonemizer"
 

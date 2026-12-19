@@ -1,6 +1,13 @@
 # kh-tts
 
+[![PyPI](https://img.shields.io/pypi/v/kh-tts)](https://pypi.org/project/kh-tts/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Demo on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/sethartykun/kh-tts)
+[![Voice on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Voice-Bopha-orange)](https://huggingface.co/sethartykun/kh-tts-bopha)
+
 **Khmer text to speech.** Type Khmer, get audio.
+
+**Try it in your browser, no install needed:** [kh-tts demo on Hugging Face](https://huggingface.co/spaces/sethartykun/kh-tts)
 
 ```
 pip install kh-tts
@@ -68,6 +75,16 @@ The voice is downloaded once (about 64 MB) from
 - **kh-tts code:** MIT (see LICENSE).
 - **Bopha voice:** CC BY-SA 4.0. Trained on Google's *High quality TTS data for Khmer* (OpenSLR 42, CC BY-SA 4.0).
   If you share audio made with Bopha or a changed version of the voice, credit Google and keep the same license.
+
+## Links
+
+| | |
+|---|---|
+| Code | [github.com/SetharTyKun/kh-tts](https://github.com/SetharTyKun/kh-tts) |
+| Package | [pypi.org/project/kh-tts](https://pypi.org/project/kh-tts/) |
+| Demo | [huggingface.co/spaces/sethartykun/kh-tts](https://huggingface.co/spaces/sethartykun/kh-tts) |
+| Voice | [huggingface.co/sethartykun/kh-tts-bopha](https://huggingface.co/sethartykun/kh-tts-bopha) |
+| Khmer → IPA | [kh-phonemizer](https://github.com/SetharTyKun/kh-phonemizer) |
 
 ## Credits
 
