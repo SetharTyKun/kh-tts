@@ -24,3 +24,7 @@ CLAUDE.md
 
 # Hugging Face Space files (the live copy is on Hugging Face)
 space/
+recording/coverage_missing.txt
+# zip for moving recordings to the laptop (has voice recordings: never commit)
+recording_for_laptop.zip
+*.zip
