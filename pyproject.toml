@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kh-tts"
+version = "0.1.0"
+description = "Khmer text to speech: Khmer text to audio with kh-phonemizer (IPA) and an ONNX voice"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Sethar TyKun"}]
+requires-python = ">=3.9"
+dependencies = ["kh-phonemizer>=0.2.1", "onnxruntime>=1.16", "numpy"]
+keywords = ["khmer", "tts", "text-to-speech", "speech-synthesis", "khmer-tts", "cambodian", "ipa", "voice"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.scripts]
+kh-tts = "kh_tts.cli:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/sethartykun/kh-tts-bopha"
+Voice = "https://huggingface.co/sethartykun/kh-tts-bopha"
+Phonemizer = "https://github.com/SetharTyKun/kh-phonemizer"
+
+[tool.setuptools]
+packages = ["kh_tts"]

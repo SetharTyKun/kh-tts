@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# macOS
+.DS_Store
+
+# Big or private files kept only on this Mac (not part of the package)
+data/
+voices/
+checks/
+recording/wavs/
+recording/flags.txt
+input.txt
+output.wav
+output_words.txt
+new_words.txt
+docs/details.md
+CLAUDE.md
+
+# Hugging Face Space files (the live copy is on Hugging Face)
+space/
