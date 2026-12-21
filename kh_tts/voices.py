@@ -4,8 +4,9 @@ import shutil
 import urllib.request
 
 VOICES = {
-    # name: (Hugging Face repo, file name)
-    "bopha": ("sethartykun/kh-tts-bopha", "km_KH-bopha-medium.onnx"),
+    # name: (Hugging Face repo, file name, voice version)
+    # Raise the version when the voice on Hugging Face is updated: users then download it again.
+    "bopha": ("sethartykun/kh-tts-bopha", "km_KH-bopha-medium.onnx", "2"),
 }
 DEFAULT_VOICE = "bopha"
 
@@ -37,8 +38,8 @@ def voice_files(voice=None):
         return model, config
     if voice not in VOICES:
         raise ValueError(f"Unknown voice {voice!r}. Known voices: {', '.join(VOICES)}")
-    repo, name = VOICES[voice]
-    folder = os.path.join(cache_dir(), voice)
+    repo, name, version = VOICES[voice]
+    folder = os.path.join(cache_dir(), voice, "v" + version)
     os.makedirs(folder, exist_ok=True)
     files = []
     for fname in (name, name + ".json"):

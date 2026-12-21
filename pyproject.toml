@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kh-tts"
-version = "0.1.1"
+version = "0.1.2"
 description = "Khmer text-to-speech (TTS): turn Khmer text into speech, offline, with kh-phonemizer and an ONNX voice"
 readme = "README.md"
 license = "MIT"
