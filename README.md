@@ -22,16 +22,20 @@ kh-tts reads Khmer text with [kh-phonemizer](https://github.com/SetharTyKun/kh-p
 following Chuon Nath's dictionary), then speaks the IPA with a neural voice that runs on your computer
 (ONNX, no internet needed after the first download).
 
-> **Preview (0.1.0).** The first voice, **Bopha**, is still in training. Most words are read correctly;
+> **Preview.** **Bopha** is the first voice. Most words are read correctly;
 > the sound can be a little robotic. Better voices are coming.
 
 ## Use it
 
 ```
 kh-tts "ថ្ងៃនេះ អាកាសធាតុល្អណាស់។"           # saves output.wav
-kh-tts -f story.txt -o story.wav             # read a text file
-kh-tts "..." --speed 1.2                      # slower (0.9 = faster)
-kh-tts "..." --ipa                            # only show the IPA
+kh-tts -f story.txt -o story.wav             # read a whole text file (many sentences)
+kh-tts "..." --speed 1.2                      # slower (bigger = slower, 0.9 = faster)
+kh-tts "..." --pause 0.8                      # longer pause between sentences (seconds)
+kh-tts "..." --breath 0.3                     # longer breath at spaces (seconds)
+kh-tts "..." --no-breath                      # read straight, no pauses at spaces
+kh-tts "..." --ipa                            # only show the IPA, no audio
+kh-tts --version
 ```
 
 In Python:
@@ -41,7 +45,15 @@ from kh_tts import speak
 speak("សូមអរគុណច្រើន។", "thanks.wav")
 ```
 
-For many texts, load the voice once:
+Read a text file:
+
+```python
+from kh_tts import speak
+text = open("story.txt", encoding="utf-8").read()
+speak(text, "story.wav", speed=1.1)
+```
+
+For many texts, load the voice once (faster than calling `speak` again and again):
 
 ```python
 from kh_tts import KhmerTTS
@@ -73,6 +85,17 @@ The voice is downloaded once (about 64 MB) from
 [huggingface.co/sethartykun/kh-tts-bopha](https://huggingface.co/sethartykun/kh-tts-bopha) into `~/.cache/kh-tts`
 (change it with the `KH_TTS_HOME` environment variable). You can also pass your own Piper-style voice:
 `kh-tts "..." --voice path/to/voice.onnx` (with its `.onnx.json` next to it).
+
+## Tools in this repo
+
+These are in the GitHub repo, not in the pip package:
+
+| File | What it does |
+|---|---|
+| `speak.py` | test tool: reads `input.txt`, saves `output.wav` and `output_words.txt` (every word, how it was read, and NEW for words kh-phonemizer does not know yet). Run `python3 speak.py --help` for the options. |
+| `recording/record.py` | a local recording page (`http://localhost:8765`) for recording a voice sentence by sentence, with level checks. Put your sentences in `recording/script.txt`, one per line as `id|Khmer`. |
+| `recording/coverage.py` | checks which Khmer sounds a reading script covers: `python3 recording/coverage.py recording/script.txt` |
+| `scripts/bopha/` | how Google's data was prepared for Bopha |
 
 ## Licenses
 

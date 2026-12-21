@@ -30,6 +30,7 @@ space/
 # Sethar's own voice: recordings, sentences and training (private, never commit)
 recording/script.txt
 recording/my_sentences/
+recording/coverage_missing.txt
 scripts/kokoro/
 
 # training notebooks (kept private)
