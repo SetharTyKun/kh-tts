@@ -3,14 +3,14 @@
 - audio: mono, 22050 Hz, silence trimmed at both ends, volume evened out
 - output: dataset/wavs/<id>.wav and dataset/metadata.csv (id|speaker|khmer|ipa)
 IPA format: symbols separated by spaces, " . " between syllables, " | " between words."""
-import os as _os; _os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # run from the kh-tts folder
+import os as _os; _os.chdir(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))  # run from the kh-tts folder
 import csv, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from read_tokens import read_token
 
-SRC = "data/km_kh_male"
-OUT = "data/dataset"
+SRC = "data/bopha/km_kh_male"
+OUT = "data/bopha/dataset"
 os.makedirs(f"{OUT}/wavs", exist_ok=True)
 FILTER = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,"
           "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,"

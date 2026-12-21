@@ -8,6 +8,11 @@ import numpy as np
 import onnxruntime as ort
 from kh_phonemizer import phonemize_word, split_words
 
+try:  # words said differently at the end of a question (kh-phonemizer 0.2.4+)
+    from kh_phonemizer.phonemizer import QUESTION_FINAL
+except ImportError:
+    QUESTION_FINAL = {"អត់": "ʔ ɑː t"}
+
 from .voices import voice_files
 
 # The voice's symbols have no combining breve, so the short diphthongs use plain letters (as in training)
@@ -34,11 +39,13 @@ def _breath_groups(piece):
     return groups
 
 
-def _group_to_ipa(text, end):
+def _group_to_ipa(text, end, question=False):
     words = []
-    for w in split_words(text):
-        w = w.strip("[]")  # [word] = not in kh-phonemizer's word list: still read it with the rules
+    pieces = [w.strip("[]") for w in split_words(text)]  # [word] = not in the word list: still read it
+    for k, w in enumerate(pieces):
         ipa = phonemize_word(w)
+        if question and k == len(pieces) - 1 and w in QUESTION_FINAL:
+            ipa = QUESTION_FINAL[w]
         if ipa and not ipa.startswith("["):
             words.append(_word_for_voice(ipa))
     return " ".join(words) + end if words else ""
@@ -48,10 +55,14 @@ def text_to_ipa(text, breath=True):
     """Return the sentences as lists of breath groups, each an IPA string for the voice."""
     text = re.sub(SOFT, " ", text)
     out = []
-    for piece in re.split(BREAKS, text):
+    chunks = re.split("(" + BREAKS + ")", text)
+    for n in range(0, len(chunks), 2):
+        piece = chunks[n]
+        question = n + 1 < len(chunks) and ("?" in chunks[n + 1] or "？" in chunks[n + 1])
         groups = _breath_groups(piece) if breath else [piece]
         # only the last group of a sentence ends with "." (falling voice)
-        ipas = [_group_to_ipa(g, "." if k == len(groups) - 1 else "") for k, g in enumerate(groups)]
+        ipas = [_group_to_ipa(g, "." if k == len(groups) - 1 else "", question and k == len(groups) - 1)
+                for k, g in enumerate(groups)]
         ipas = [x for x in ipas if x]
         if ipas:
             out.append(ipas)

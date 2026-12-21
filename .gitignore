@@ -12,7 +12,6 @@ dist/
 # Big or private files kept only on this Mac (not part of the package)
 data/
 voices/
-checks/
 recording/wavs/
 recording/flags.txt
 input.txt
@@ -24,7 +23,14 @@ CLAUDE.md
 
 # Hugging Face Space files (the live copy is on Hugging Face)
 space/
-recording/coverage_missing.txt
-# zip for moving recordings to the laptop (has voice recordings: never commit)
-recording_for_laptop.zip
+
+# zips (recordings, voices): never commit
 *.zip
+
+# Sethar's own voice: recordings, sentences and training (private, never commit)
+recording/script.txt
+recording/my_sentences/
+scripts/kokoro/
+
+# training notebooks (kept private)
+*.ipynb

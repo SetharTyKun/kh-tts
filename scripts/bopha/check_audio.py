@@ -1,11 +1,11 @@
 """Quality numbers for every training file: noise level, clipping, speed.
 Prints a summary and saves the most suspicious files to audio_report.csv."""
-import os as _os; _os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # run from the kh-tts folder
+import os as _os; _os.chdir(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))  # run from the kh-tts folder
 import csv, glob, wave, numpy as np
-meta = {r[0]: r for r in csv.reader(open("data/dataset/metadata.csv", encoding="utf-8"), delimiter="|")}
+meta = {r[0]: r for r in csv.reader(open("data/bopha/dataset/metadata.csv", encoding="utf-8"), delimiter="|")}
 rows = []
 for fid, r in meta.items():
-    w = wave.open(f"data/dataset/wavs/{fid}.wav"); sr = w.getframerate()
+    w = wave.open(f"data/bopha/dataset/wavs/{fid}.wav"); sr = w.getframerate()
     x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     dur = len(x) / sr
     fr = x[: len(x) // 441 * 441].reshape(-1, 441)            # 20 ms frames
@@ -25,6 +25,6 @@ print("speed phones/s : median %.1f  (1%% slowest %.1f, 1%% fastest %.1f)" % (np
 sus = [x + [why] for x in rows for why in [", ".join(
         w for w, c in [("noisy", x[3] > -40), ("low voice/noise", x[4] < 25), ("clipping", x[5] > 0),
                        ("too slow for text", x[6] < lo), ("too fast for text", x[6] > hi)] if c)] if why]
-with open("data/audio_report.csv", "w", newline="", encoding="utf-8") as f:
+with open("data/bopha/audio_report.csv", "w", newline="", encoding="utf-8") as f:
     csv.writer(f).writerows([["id", "speaker", "seconds", "noise_db", "voice_over_noise_db", "clipped", "phones_per_s", "why"]] + sus)
 print("suspicious files:", len(sus), "-> audio_report.csv")
